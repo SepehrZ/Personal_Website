@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4800bb">
+<title>Sepehr - Personal site</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Orbitron:wght@500;600&family=Sacramento&display=swap" rel="stylesheet">
+<!--
+  LOGO FONT: the real "HT Neon" comes from Adobe Fonts and can't be loaded in this preview.
+  When this goes on your own host (GitHub Pages), add your Adobe Fonts web-project <link> right here
+  and the logo will use HT Neon automatically (it is already first in every font stack below).
+  Until then "Sacramento" (Google Fonts) is the stand-in.
+-->
+
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script src="flag.js"></script>
+</head>
+<body id="top">
+
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Sepehr.$h - back to top">Sepehr.$h</a>
+  <nav class="nav" aria-label="Sections">
+    <a class="g" href="#about">About me</a>
+    <a class="b" href="#projects">Projects</a>
+    <a class="o" href="#contact">Contacts</a>
+  </nav>
+  <button class="tubes" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span class="tube g"></span><span class="tube b"></span><span class="tube o" id="lastTube"></span>
+  </button>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main menu">
+  <a class="mi" href="#top">Home</a>
+  <a class="mi m-only" href="#about">About me</a>
+  <a class="mi m-only" href="#projects">Projects</a>
+  <a class="mi" href="#skills">Skills</a>
+  <a class="mi" href="#resume">Resume</a>
+  <a class="mi m-only" href="#contact">Contacts</a>
+</nav>
+
+<main>
+  <section class="hero">
+    <p class="hello">Hi, I'm</p>
+    <h1 class="neon" data-text="Sepehr"><span class="t">Sepehr</span></h1>
+    <p class="lead">Computer Information Systems student</p>
+  </section>
+
+  <section class="block" id="about">
+    <h2 class="sec-title rv">About me</h2>
+    <div class="card rv">
+      <p>I'm a student in the Computing Studies and Information Systems diploma at Douglas College in New Westminster, BC. I'm a beginner with Python, C++, Java and C#, still learning, and I like turning small ideas into things people actually use.</p>
+      <p>Away from the keyboard I enjoy fishing, hiking and kayaking, and I'm into movies, video games and cooking.</p>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <h2 class="sec-title rv">Projects</h2>
+    <div class="grid two rv">
+      <div class="card">
+        <h3>Mute Switch</h3>
+        <p class="kind">Firefox extension</p>
+        <p>A free extension that mutes and unmutes a browser tab with one click, so you can skip ads on Twitch or YouTube without losing your place.</p>
+        <div class="tags"><span class="chip">JavaScript</span><span class="chip">WebExtensions</span></div>
+        <div class="links"><a href="https://addons.mozilla.org/en-CA/firefox/addon/mute-switch" target="_blank" rel="noopener">Get it on Firefox</a></div>
+      </div>
+      <div class="card">
+        <h3>Innovative Game</h3>
+        <p class="kind">Java &middot; high school</p>
+        <p>A game I designed and programmed in Computer Programming 11, which earned a Certificate of Achievement for Most Innovative Game.</p>
+        <div class="tags"><span class="chip">Java</span><span class="chip">Game design</span></div>
+      </div>
+      <div class="card wide">
+        <h3>Plausible Deniability</h3>
+        <p class="kind">Multiplayer browser game</p>
+        <p>You're one of nine ministers in a cabinet trying to survive ten rounds of crises, but everyone has a secret agenda, so betrayal is part of the game. Cold-war terminal look.</p>
+        <div class="tags"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">WebSockets</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <h2 class="sec-title rv">Skills</h2>
+    <div class="card rv">
+      <div class="row"><span>Programming</span><span>Java, Python, C++, C#</span></div>
+      <div class="row"><span>Web</span><span>HTML, CSS, JavaScript</span></div>
+      <div class="row"><span>Databases</span><span>MySQL, Microsoft Access</span></div>
+      <div class="row"><span>Systems</span><span>Linux and Windows commands and scripting, networking and virtualization basics</span></div>
+      <div class="row"><span>Tools</span><span>VS Code, IntelliJ IDEA, Eclipse, PyCharm, Git, Cisco Packet Tracer, Firefox DevTools</span></div>
+      <div class="row"><span>Business</span><span>Accounting principles, management basics, macroeconomics, business communication</span></div>
+      <div class="row"><span>Also</span><span>Systems analysis and design, Photoshop, Excel, Word, PowerPoint</span></div>
+      <div class="row"><span>Level</span><span>Beginner in all of them, and still learning</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="resume">
+    <h2 class="sec-title rv">Resume</h2>
+    <div class="card rv">
+      <div class="row"><span>Douglas College</span><span>Computing Studies and Information Systems diploma &middot; in progress</span></div>
+      <div class="row"><span>Terry Fox Secondary</span><span>Graduated 2018</span></div>
+      <div class="row"><span>Looking for</span><span>Entry-level roles and internships</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <h2 class="sec-title rv center">Contacts</h2>
+    <div class="social rv">
+      <a href="https://github.com/SepehrZ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/sepehr-sheikhani-b0a66a187/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.7 1-2.7 2.5-2.7s2.2 1 2.2 2.6V16"/></svg></a>
+      <a href="#contact" id="emailBtn" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></a>
+    </div>
+    <div class="mailpick" id="mailPick" aria-label="Email me with">
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sepehr.sheikhani2002%40gmail.com" target="_blank" rel="noopener">Gmail</a>
+      <a href="https://outlook.live.com/mail/0/deeplink/compose?to=sepehr.sheikhani2002%40gmail.com" target="_blank" rel="noopener">Outlook</a>
+      <a href="https://compose.mail.yahoo.com/?to=sepehr.sheikhani2002%40gmail.com" target="_blank" rel="noopener">Yahoo</a>
+      <button type="button" id="mailCopy">Copy address</button>
+    </div>
+  </section>
+</main>
+
+<footer class="bar-b">&copy; 2026 Sepehr</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
