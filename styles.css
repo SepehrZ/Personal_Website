@@ -46,7 +46,7 @@ body>main{flex:1 0 auto}
 @media(min-width:900px){:root{--hh:80px;--fh:72px}.top{padding:0 14px 0 44px}}
 .brand{font-family:var(--tech);font-weight:500;font-size:1.2rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .nav{display:none}
-@media(min-width:900px){
+@media(min-width:1100px){
   .nav{display:flex;gap:clamp(30px,4.2vw,64px);position:absolute;left:50%;transform:translateX(-50%)}
   .nav a{position:relative;font-family:var(--tech);font-weight:500;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:#f6e6ff;text-decoration:none;padding:12px 2px;white-space:nowrap;transition:color .3s ease}
   .nav a::after{content:"";position:absolute;left:0;right:.32em;bottom:4px;height:3px;border-radius:2px;background:#fff;
@@ -136,8 +136,7 @@ body>main{flex:1 0 auto}
 .menu.open .mi:nth-child(4){--d:.17s}
 .menu.open .mi:nth-child(5){--d:.21s}
 .menu.open .mi:nth-child(6){--d:.25s}
-.m-only{display:flex}
-@media(min-width:900px){.m-only{display:none}}
+@media(min-width:1100px){.tubes,.menu{display:none!important}}
 .mi:focus-visible{background:rgba(225,160,254,.13);outline:none}
 @media(hover:hover){.mi:hover{background:rgba(225,160,254,.13)}}
 .mi small{margin-left:auto;color:var(--lilac);opacity:.75;font-weight:300;font-size:.85rem}
