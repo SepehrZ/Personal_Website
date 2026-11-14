@@ -73,7 +73,7 @@
   function onScroll(){
     /* the current section is the one that has reached the middle of the screen */
     var cur='top',vh=window.innerHeight,line=vh*.5;
-    ['about','projects','skills','resume','contact'].forEach(function(id){
+    ['about','projects','skills','education','contact'].forEach(function(id){
       var el=document.getElementById(id);
       if(el&&el.getBoundingClientRect().top<=line)cur=id;
     });
