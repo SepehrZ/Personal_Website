@@ -17,6 +17,15 @@
     nm.classList.add('flicker');
   });
   nm.addEventListener('animationend',function(e){if(e.target===nm)nm.classList.remove('flicker')});
+  /* the section titles (About me, Projects, Skills, Education, Contacts) flicker the same way when tapped */
+  [].forEach.call(document.querySelectorAll('.sec-title'),function(t){
+    t.addEventListener('click',function(){
+      t.classList.remove('flicker');
+      void t.offsetWidth;
+      t.classList.add('flicker');
+    });
+    t.addEventListener('animationend',function(){t.classList.remove('flicker')});
+  });
 
   /* email: icon opens a small picker (Gmail / Outlook / Yahoo / copy) so the page never navigates away */
   var mail='sepehr.sheikhani2002@gmail.com',eb=document.getElementById('emailBtn'),mp=document.getElementById('mailPick'),mc=document.getElementById('mailCopy');
