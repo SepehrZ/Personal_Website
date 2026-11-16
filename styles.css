@@ -126,9 +126,7 @@ main{flex:1}
 @media(hover:hover){.social a:hover{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}}
 .mailpick{display:none;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .mailpick.show{display:flex}
-.mailpick a,.mailpick button{padding-left:calc(14px + .1em)}
-#mailCopy{width:10.5em;text-align:center;transition:none}
-.mailpick button.raw{text-transform:none;letter-spacing:.02em;font-size:10px}
+.mailpick button.raw{text-transform:none;letter-spacing:.02em}
 .mailpick a,.mailpick button{all:unset;box-sizing:border-box;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line2);padding:12px 14px;background:var(--panel)}
 @media(hover:hover){.mailpick a:hover,.mailpick button:hover{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}}
 .block.center{padding-bottom:70px}
