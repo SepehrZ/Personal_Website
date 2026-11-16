@@ -97,11 +97,16 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);btn.focus()}});
 
   /* ---------- email picker ---------- */
-  var mail='sepehr.sheikhani2002@gmail.com',eb=$('emailBtn'),mp=$('mailPick'),mc=$('mailCopy');
-  if(eb)eb.addEventListener('click',function(e){e.preventDefault();mp.classList.toggle('show');if(window.__m)window.__m()});
+  var mail='sepehr.sheikhani2002@gmail.com',eb=$('emailBtn'),mp=$('mailPick'),mc=$('mailCopy'),mt=null;
+  function mcReset(){clearTimeout(mt);if(mc){mc.textContent='Copy address';mc.classList.remove('raw')}}
+  function mcShow(txt,raw){mc.textContent=txt;mc.classList.toggle('raw',!!raw);clearTimeout(mt);mt=setTimeout(mcReset,2200)}
+  if(eb)eb.addEventListener('click',function(e){e.preventDefault();mp.classList.toggle('show');mcReset();if(window.__m)window.__m()});
   if(mc)mc.addEventListener('click',function(){
-    mc.textContent=mail;
-    try{navigator.clipboard.writeText(mail).then(function(){mc.textContent='Copied!'},function(){})}catch(x){}
+    var ok=function(){mcShow('Copied!')},no=function(){mcShow(mail,true)};
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(mail).then(ok,no);
+      else no();
+    }catch(x){no()}
   });
 
   /* ---------- buttons: glide to the section, then its title types again on arrival ---------- */

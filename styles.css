@@ -126,12 +126,15 @@ main{flex:1}
 @media(hover:hover){.social a:hover{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}}
 .mailpick{display:none;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .mailpick.show{display:flex}
+.mailpick a,.mailpick button{padding-left:calc(14px + .1em)}
+#mailCopy{width:10.5em;text-align:center;transition:none}
+.mailpick button.raw{text-transform:none;letter-spacing:.02em;font-size:10px}
 .mailpick a,.mailpick button{all:unset;box-sizing:border-box;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line2);padding:12px 14px;background:var(--panel)}
 @media(hover:hover){.mailpick a:hover,.mailpick button:hover{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}}
 .block.center{padding-bottom:70px}
 
 /* footer sits at the end of the page */
-.bar-b{margin-top:auto;border-top:1px solid var(--line);background:var(--bg);text-align:center;padding:20px;font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.bar-b{margin-top:auto;border-top:1px solid var(--line);background:var(--bg);text-align:center;padding:20px 20px 20px calc(20px + .14em);font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 
 /* reveal + arrival */
 .js .rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .6s ease,transform .7s var(--ease)}
