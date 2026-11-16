@@ -129,6 +129,7 @@ main{flex:1}
 .mailpick button.raw{text-transform:none;letter-spacing:.02em}
 .mailpick a,.mailpick button{all:unset;box-sizing:border-box;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line2);padding:12px 14px;background:var(--panel)}
 @media(hover:hover){.mailpick a:hover,.mailpick button:hover{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}}
+.social a.on,.mailpick button.on{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}
 .block.center{padding-bottom:70px}
 
 /* footer sits at the end of the page */
@@ -223,5 +224,5 @@ main{flex:1}
   .sled{left:50%;transform:translateX(-50%)}
 }
 
-/* christmas layer is only shown when html.xmas is set by flag.js */
+/* christmas layer is only shown when html.xmas is set at the top of the page */
 html:not(.xmas) .sky,html:not(.xmas) .xtree,html:not(.xmas) .hat{display:none!important}

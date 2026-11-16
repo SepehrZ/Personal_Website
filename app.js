@@ -98,9 +98,9 @@
 
   /* ---------- email picker ---------- */
   var mail='sepehr.sheikhani2002@gmail.com',eb=$('emailBtn'),mp=$('mailPick'),mc=$('mailCopy'),mt=null;
-  function mcReset(){clearTimeout(mt);if(mc){mc.textContent='Copy address';mc.classList.remove('raw');mc.style.minWidth='';mc.style.minWidth=mc.offsetWidth+'px'}}
-  function mcShow(txt,raw){mc.textContent=txt;mc.classList.toggle('raw',!!raw);clearTimeout(mt);mt=setTimeout(mcReset,2200)}
-  if(eb)eb.addEventListener('click',function(e){e.preventDefault();mp.classList.toggle('show');mcReset();if(window.__m)window.__m()});
+  function mcReset(){clearTimeout(mt);if(mc){mc.textContent='Copy address';mc.classList.remove('raw','on');mc.style.minWidth='';mc.style.minWidth=mc.offsetWidth+'px'}}
+  function mcShow(txt,raw){mc.textContent=txt;mc.classList.toggle('raw',!!raw);mc.classList.add('on');clearTimeout(mt);mt=setTimeout(mcReset,2200)}
+  if(eb)eb.addEventListener('click',function(e){e.preventDefault();eb.classList.toggle('on',mp.classList.toggle('show'));mcReset();if(window.__m)window.__m()});
   if(mc)mc.addEventListener('click',function(){
     var ok=function(){mcShow('Copied!')},no=function(){mcShow(mail,true)};
     try{
