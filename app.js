@@ -80,7 +80,7 @@
     },{threshold:.35});
     els.forEach(function(el){io.observe(el)});
     var hero=document.querySelector('.hero');
-    new IntersectionObserver(function(en){heroOff=!en[0].isIntersecting}).observe(hero);
+    new IntersectionObserver(function(en){heroOff=!en[0].isIntersecting;document.documentElement.classList.toggle('hoff',heroOff)}).observe(hero);
   }else{els.forEach(function(el){el.classList.add('in')})}
 
   /* ---------- phone menu ---------- */
@@ -171,4 +171,95 @@
   },{passive:true});
   window.__m=function(){measure();onScroll()};
   measure();onScroll();
+
+  /* ---------- xmas: santa hats sit on the first letter of the name and of the logo ---------- */
+  (function(){
+    if(!document.documentElement.classList.contains('xmas'))return;
+    var cache={};
+    /* draw the letter on a canvas and scan its pixels: gives the real ink box whatever the font */
+    function ink(ch,font,fs){
+      var key=font+'|'+ch;if(cache[key])return cache[key];
+      var w=Math.ceil(fs*1.8),h=Math.ceil(fs*1.8),c=document.createElement('canvas');c.width=w;c.height=h;
+      var g=c.getContext('2d');g.font=font;g.textBaseline='alphabetic';g.fillStyle='#000';
+      var bx=Math.round(fs*.4),by=Math.round(fs*1.3);g.fillText(ch,bx,by);
+      var d=g.getImageData(0,0,w,h).data,x0=w,x1=-1,y0=h,y1=-1,x,y;
+      for(y=0;y<h;y++)for(x=0;x<w;x++)if(d[(y*w+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+      if(x1<0)return null;
+      var r={l:x0-bx,w:x1-x0+1,t:by-y0,h:y1-y0+1};
+      if(document.fonts&&document.fonts.check(font))cache[key]=r;   /* only remember it once the real font is in */
+      return r;
+    }
+    function setup(hat,host,marker){
+      if(!hat||!host||!marker)return function(){};
+      function place(){
+        var tn=null,n;for(n=host.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.length){tn=n;break}
+        if(!tn){hat.classList.remove('on');return}
+        var rg=document.createRange();rg.setStart(tn,0);rg.setEnd(tn,1);
+        var r=rg.getBoundingClientRect();
+        if(!r.width){hat.classList.remove('on');return}
+        var p=hat.parentNode.getBoundingClientRect(),cs=getComputedStyle(host),fs=parseFloat(cs.fontSize);
+        var font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+        var ch=tn.data.charAt(0);if(cs.textTransform==='uppercase')ch=ch.toUpperCase();
+        var k=ink(ch,font,fs)||{l:0,w:fs*.5,t:fs*.75,h:fs*.75};
+        var base=marker.getBoundingClientRect().bottom,inkL=r.left+k.l,inkT=base-k.t;
+        var T=window.__hatTune||{dx:12,dy:-17,s:94,r:-25};
+        var hw=Math.max(k.h*.74*T.s/100,12),hh=hw*12/20;   /* sized from the letter's height (Workbench's S is tall and narrow) */
+        hat.style.width=hw+'px';
+        hat.style.left=(inkL-k.h*.46+k.h*T.dx/100-p.left)+'px';   /* pom sticks out to the left of the S */
+        hat.style.top=(inkT-k.h*.12+k.h*T.dy/100-p.top)+'px';     /* sits above the top edge of the S */
+        hat.style.transform='rotate('+T.r+'deg)';
+        hat.classList.add('on');
+      }
+      new MutationObserver(place).observe(host,{childList:true,characterData:true,subtree:true});
+      /* the heading box changes size when the green typing block appears/disappears: re-place the hat then */
+      if(window.ResizeObserver)new ResizeObserver(place).observe(hat.parentNode);
+      place();return place;
+    }
+    var h1=document.querySelector('h1.big'),br=document.querySelector('.brand');
+    var p1=setup(h1&&h1.querySelector('.hat'),document.getElementById('name'),h1&&h1.querySelector('.bl'));
+    var p2=setup(br&&br.querySelector('.hat'),br,br&&br.querySelector('.bl'));
+    function all(){p1();p2()}
+    window.__hatPlace=all;
+    window.addEventListener('resize',all);
+    window.addEventListener('load',all);
+    if(document.fonts){document.fonts.ready.then(all);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',all)}
+  })();
+
+  /* ---------- xmas: click Santa (Ho ho ho / Happy holidays / gone, then again) and the presents ---------- */
+  (function(){
+    var ss=document.querySelector('.ss'),sg=document.querySelector('.sg');
+    if(!ss||!sg)return;
+    if(!document.documentElement.classList.contains('xmas'))return;
+    var sn=0,gn=0,st=null,gt=null;
+    function safe(){                                    /* Santa fully on screen, bubble centred over him with room on both sides */
+      var sl=document.querySelector('.sleigh');if(!sl)return false;
+      var sr=sl.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=ss.offsetWidth||170,cx=sr.left+sr.width*.21;
+      return cx>=w/2+8&&cx<=vw-w/2-8;
+    }
+    var wt=null;
+    function watch(){clearInterval(wt);wt=setInterval(function(){if(!ss.classList.contains('on')||!safe()){if(ss.classList.contains('on'))ss.classList.remove('on');clearInterval(wt)}},100)}
+    function keep(){                                   /* keep the bubble inside the screen (phones) */
+      var sl=document.querySelector('.sleigh'),bob=ss.offsetParent;if(!sl||!bob)return;
+      var sr=sl.getBoundingClientRect(),br=bob.getBoundingClientRect(),w=ss.offsetWidth,vw=document.documentElement.clientWidth;
+      var cx=Math.min(Math.max(sr.left+sr.width*.21,w/2+8),vw-w/2-8);
+      ss.style.left=(cx-br.left)+'px';
+      var tx=sr.left+sr.width*.21-(cx-w/2);                /* where Santa is inside the bubble, so the tail points at him */
+      ss.style.setProperty('--tx',Math.min(Math.max(tx,12),w-12)+'px');
+    }
+    var santa=['Ho ho ho!','Happy holidays!','Merry Christmas!','Jingle bells!','Have you been good?','Delivering presents!','Hello from the North Pole!','Stay warm!','Nice hat!','Check your stocking!'],gifts=['Not today!',"Don't be naughty!",'No peeking!'];
+    document.addEventListener('click',function(e){
+      var t=e.target;if(!t||!t.closest)return;
+      if(t.closest('.sleigh')){
+        clearTimeout(st);
+        if(!safe()){ss.classList.remove('on');return}                 /* near the edge / just spawned: stay quiet */
+        var m=santa[sn%santa.length];sn++;
+        ss.textContent=m;keep();if(!safe()){ss.classList.remove('on');return}   /* a click only changes what he says; it goes away by itself */
+        ss.classList.add('on');watch();st=setTimeout(function(){ss.classList.remove('on')},3800);
+      }else if(t.closest('.gift')){
+        clearTimeout(gt);
+        sg.textContent=gifts[gn%gifts.length];gn++;sg.classList.add('on');
+        gt=setTimeout(function(){sg.classList.remove('on')},2600);
+      }
+    });
+  })();
 })();

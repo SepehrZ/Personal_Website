@@ -4,6 +4,22 @@ services:
     name: sepehr-site
     runtime: static
     staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /christmas
+        destination: /index.html
+      - type: rewrite
+        source: /christmas/
+        destination: /index.html
+      - type: rewrite
+        source: /christmas/styles.css
+        destination: /styles.css
+      - type: rewrite
+        source: /christmas/app.js
+        destination: /app.js
+      - type: rewrite
+        source: /christmas/flag.js
+        destination: /flag.js
     headers:
       - path: /*
         name: Content-Security-Policy
