@@ -77,7 +77,7 @@
         en.target.classList.add('in');io.unobserve(en.target);
         if(en.target.classList.contains('sec-title'))typeTitle(en.target);
       });
-    },{threshold:.35});
+    },{threshold:0,rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){io.observe(el)});
     var hero=document.querySelector('.hero');
     new IntersectionObserver(function(en){heroOff=!en[0].isIntersecting;document.documentElement.classList.toggle('hoff',heroOff)}).observe(hero);

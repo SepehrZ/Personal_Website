@@ -111,7 +111,7 @@ main{flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .chip{font:400 11px/1 var(--mono);letter-spacing:.06em;color:var(--dim);border:1px solid var(--line2);padding:6px 9px}
 .links{margin-top:20px}
-.links a{display:inline-flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+.links a{display:inline-flex;align-items:center;min-height:44px;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
   text-decoration:none;background:var(--mint);color:#0b0b0c;padding:12px 15px}
 .links a:hover{background:#fff}
 .row{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:14px 0;border-top:1px dashed var(--line2);color:#d3d5d6}
