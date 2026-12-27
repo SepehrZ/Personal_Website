@@ -1,21 +1,22 @@
 #!/bin/sh
-# Copies only known website file types into "public". Everything else stays private and is listed in the build log.
+# Render and Vercel run this. It unpacks website.tgz into "public", the folder that goes online.
+# Everything else in this repo is ignored, so old files can never end up on the site.
 set -e
+stop() { echo ""; echo "STOPPED: $1"; echo "FIX: $2"; echo ""; exit 1; }
+count=0
+for f in website*.tgz website*.tar website*.tar.gz; do
+  if [ -f "$f" ]; then pack=$f; count=$((count + 1)); fi
+done
+[ "$count" -gt 0 ] || stop "website.tgz is missing." "Upload website.tgz to the main page of the GitHub repo, next to build.sh."
+[ "$count" -eq 1 ] || stop "there is more than one website file: $(ls website*.t* | tr '\\n' ' ')" "Delete the old one on GitHub and keep only the newest."
 rm -rf public
 mkdir public
-cp -P ./*.html ./*.css ./*.js robots.txt public/
-for d in */; do
-  d=${d%/}
-  case "$d" in public|tests|node_modules) continue ;; esac
-  cp -RP "./$d" public/
-done
-# the bait records are made here, because 240 files are too many to upload by hand
-mkdir -p public/vault/records
-awk -v out=public/vault/records -f records.awk
-find public -name '.*' ! -name . -prune -exec rm -rf {} +
-find public -type d \( -iname tests -o -name node_modules \) -prune -exec rm -rf {} +
-find public -type l -print -exec rm -f {} +
-find public -type f ! \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.woff2' -o -name '*.png' -o -name '*.jpg' -o -name '*.gif' -o -name '*.webp' -o -name '*.svg' -o -name '*LICENSE.txt' -o -path 'public/robots.txt' -o -path 'public/vault/*.txt' \) -print -exec rm -f {} +
-for f in index.html monitor/index.html hotel-front-desk/index.html date-converter/index.html vault/env.txt vault/config.txt vault/db.txt vault/api.txt vault/vault.js vault/records/240.html; do
-  test -f "public/$f"
-done
+tar -xf "$pack" -C public || stop "$pack is broken." "Download it again and upload it again."
+files=$(find public -type f | wc -l | tr -d ' ')
+[ "$files" -eq 295 ] || stop "found $files files, expected 295." "Upload website.tgz and build.sh again, both from the same download."
+# Vercel uses the sepehr.tech address, Render its own
+if [ -n "$VERCEL" ]; then
+  sed 's#https://sepehr-site.onrender.com/#https://sepehr.tech/#g' public/index.html > index.tmp
+  mv index.tmp public/index.html
+fi
+echo "OK: website unpacked, $files files."
