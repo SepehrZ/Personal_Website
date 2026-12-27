@@ -19,6 +19,9 @@ body{
   background-size:96px 96px;
 }
 a{color:inherit}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+/* text for screen readers only */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 ::selection{background:var(--mint);color:#0b0b0c}
 
 /* ---------- top bar (the only fixed thing) ---------- */
@@ -31,7 +34,7 @@ a{color:inherit}
 .l{display:flex;align-items:center;gap:14px}
 .cross{position:relative;display:block;width:16px;height:16px;
   background:linear-gradient(currentColor,currentColor) center/2px 100% no-repeat,linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
-.brand{font:400 calc(17px*var(--k))/1 var(--pix);letter-spacing:.08em;text-decoration:none;color:var(--ink);text-transform:uppercase}
+.brand{font:400 calc(17px*var(--k))/1 var(--pix);letter-spacing:.08em;text-decoration:none;color:var(--ink);text-transform:uppercase;padding:14px 0}
 .say{display:none;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
   background:var(--mint);color:#0b0b0c;padding:11px 15px}
 .say:hover{background:#fff}
@@ -80,9 +83,12 @@ main{flex:1}
 .cross.cr{right:clamp(14px,5vw,64px)}
 .prompt{position:relative;font:400 clamp(.9rem,2.6vw,1.1rem)/1.4 var(--mono);color:var(--dim);letter-spacing:.06em;min-height:1.4em}
 .prompt .gt{color:var(--mint)}
-.big{position:relative;font-size:calc(clamp(2.5rem,11vw,7rem)*var(--k));margin:14px 0 18px;min-height:2.1em;white-space:pre-line;color:#fff}
+.big{position:relative;font-size:calc(clamp(2.5rem,min(11vw,20vh),7rem)*var(--k));margin:14px 0 18px;min-height:2.1em;white-space:pre-line;color:#fff}
 .role{position:relative;font:400 clamp(.85rem,2.6vw,1.15rem)/1.5 var(--mono);color:var(--ink);min-height:1.5em;letter-spacing:.03em}
-.cta{position:relative;margin-top:38px;display:inline-flex;align-items:center;height:44px;padding:0 0 0 16px;text-decoration:none;
+.goal{position:relative;margin-top:14px;font:500 clamp(.8rem,2.4vw,.95rem)/1.5 var(--mono);color:var(--mint);letter-spacing:.03em;text-wrap:balance}
+/* narrow phones: the typed line stays on one row, so nothing under it jumps */
+@media(max-width:380px){.role{font-size:clamp(.68rem,3.45vw,.85rem);letter-spacing:0}}
+.cta{position:relative;margin-top:32px;display:inline-flex;align-items:center;height:44px;padding:0 0 0 16px;text-decoration:none;
   font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--mint);color:#0b0b0c;box-shadow:0 0 0 3px #1b1d1e,0 0 0 4px var(--mint)}
 .cta b{display:grid;place-items:center;width:38px;height:100%;margin-left:16px;background:#0b0b0c;color:var(--mint);font-weight:500;font-size:14px}
 .cta:hover{background:#fff}
@@ -126,8 +132,10 @@ main{flex:1}
 @media(hover:hover){.social a:hover{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}}
 .mailpick{display:none;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .mailpick.show{display:flex}
+[tabindex="-1"]:focus{outline:0}
 .mailpick button.raw{text-transform:none;letter-spacing:.02em}
 .mailpick a,.mailpick button{all:unset;box-sizing:border-box;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line2);padding:12px 14px;background:var(--panel)}
+.mailpick a:focus-visible,.mailpick button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 @media(hover:hover){.mailpick a:hover,.mailpick button:hover{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}}
 .social a.on,.mailpick button.on{background:var(--mint);color:#0b0b0c;border-color:var(--mint)}
 .block.center{padding-bottom:70px}
@@ -157,31 +165,28 @@ main{flex:1}
 
 /* santa + sleigh: flies left to right along a wave, loops with no pause */
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.sled{position:absolute;left:0;top:clamp(112px,17%,190px);width:304px;animation:fly 22s linear infinite;will-change:transform}
-.bob{position:relative;animation:bob 2.6s infinite;will-change:transform}
-.tilt{position:relative;animation:tilt 2.6s infinite;transform-origin:50% 60%;will-change:transform}
-.sleigh{display:block;width:100%;aspect-ratio:76/19;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATAAAABMCAYAAADqbOv9AAADUklEQVR42u3dP6hOYRwH8N8rE0oxuWQwEmJiYiC6UVI3XIlBBkR3MVhkYGAQXQYZWCxKiqQYmDCgrq6NQVxJ1C1sulbvuXVOx3vO+54/n892es/73nOe976/nufb8zwnAgAAAAAAAAAAgDrr1O2Cf/7+NfPv8YJ58zu+RuiPqTfXu35/Q+uOdHo5P+/nJc3xlQB1pYABChhAv82NmmVeSZ+37+x6femj+zIxoi4ZTtvbUw8MMIQEUMAAoqXzwJKZVtFkZCEDS5GVcWVpewaWV6/tpQcGGEICKGAAUZMMrOzMK2RiRHUznLZnjHpggCEkgAIGEC3JwLLWOpbNfmLEADOcpnl2YUeu3/OmUw/MAwMMIQEUMIBo41rI6ec3S83EFm48JMMgqpLhtK298spqXz0wwBASQAEDiIbsiZ9laMvxruOpJ+O+VaJfGU7W+9uekQ2ffdp1/PDM5tTzX09+1AMDDCEBFDCAaGIG1utayK/fRnL+vZEZayGJimQ4TZfVXkljtyY6emCAISSAAgYQFVwLuezYrlwZ1qer9zqD3A9sevfesEc+UdJavruLllfq/i4fvtapUnsVPS9ODwwwhARQwACipAwsmXklM62873/5/k+lGuTqnMmu4/MPP8jEcjh54+hMla9v94+PhWZcRWdMWZnwq/E9tfp/KHstqB4YYAgJoIABREXWQiYzr8UbVnaf8P5tpRvo9PCKmTplYoPOoM6NXgwZThT2nNKi50meWLIm9fUrXyb0wAAUMAAFDAgZ2Ox5X1lrIWdlXgnD+1dXrEnSr2ftvki93+8v3kWeeXJFZ1ZFz0v6j78fMpwoLRMr+zmMver3fmh6YIAhJIACBhB9mgeWlYndHtnarhZN3O+2iNS1o1mZVa9rT0OGE1XOcKLHeWmXDq7J154ZGWKv9593T3s9MMAQEkABA4iGrIUcvfNYK0d5zxioGxlOsdavWp7avsnMcezA+dT7G4v0PfCzPj9iQg8MQAEDFDCAaOJzIaPX/cAaJu9ayLKfQRA1ey5jVsaSd3+usj+/ae1Vt/bUAwMMIQEUMIAoKANr+rykqpN5NTvDyZI1Ty45by3v+XW/Hj0wwBASQAEDCBlYyLwGT4aDHhiAAgYoYAAV8Bd/mHs4G4kIGQAAAABJRU5ErkJggg==") center/100% 100% no-repeat}
+.sled{position:absolute;left:0;top:clamp(112px,17%,190px);width:304px;--wave:16px;animation:fly 18s linear infinite;will-change:transform}
+.bob{position:relative;animation:bob 1.15s cubic-bezier(.37,0,.63,1) infinite alternate;will-change:transform}
+.tilt{position:relative;animation:tilt 1.15s cubic-bezier(.37,0,.63,1) -.575s infinite alternate;transform-origin:50% 60%;will-change:transform}
+.sleigh{display:block;width:100%;aspect-ratio:76/19;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATAAAABMCAMAAADdshvPAAAAYFBMVEUAAADBikwca1Avo3rlSE1vnGr09vXmz5qPXy7V+L/xx6ALCwx6SiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBciQeAAAAIHRSTlMA////////////////AAAAAAAAAAAAAAAAAAAAAAAAAGkUL34AAAIESURBVHhe7ZnRboMwDEVhMGCD///eydvceSgB3ySWQNzz1KLiwqlzZdKuI4QQQgghl2eapunyF1nBPM+znq6v7TEYCgOhMBAKAxBZwjiOI3BaKK0zR+rZ7LLvYSgMhMJAKAxAcisFUCKEppnzyyu4TJ7BUBgIhYFQGEBOlgKUCqFJ5uwIyS8Ky8AOA6EwEB1Yc4DlQqjKnAS9Ab5gCgOhMBAKK+AzQ0GpEKoyZ4etVVyXwnos/CmMwrI0X5Lruq7acSGBBNLkBg1aT+5TXy/LskCXZZckhTmgMHbYaYYVL8mrD65NMieRYcUzGIWBIwWFUdghqTHl8IQ3g3zwqMOusE2dusF3B2f7YIJjgOgoDN08ZIf9wQ4zNFmS0l22kLw/+xNE2LZtc/0aThwR9M0+v+RY6is0h3PPnXDQKxRWsBzZYT+4FgM7rKLDRN4wDIM3w5AcO8uoiMyRmvuskvsTmmQYhTmwS5LCHFAYmGGCTvq6vkuw4lN55fjtQjLHm2HQHj6F9RSmsMPAzAkRpjn2UUlqCPZk19H+em5uQjJHPqtoPXsMqfXvmbLSF4WhsMNAHiesZP6y7IfgvUAvIZnTGn0sqoHCQCgM5FHCdBYDHb1I5VVpht2GmhyjMBAKA3mEMPuPdwS3ySIvEZIs3uu4DRQGQmEgkcLAS7kHFAZCYSAU5uMLssJiAeWr0y8AAAAASUVORK5CYII=") center/100% 100% no-repeat}
 @media(max-width:1100px){.sled{width:228px}}
-@media(max-width:720px){.sled{width:152px}.bob{animation-name:bobm}}
-.tilt::before{content:"";position:absolute;right:100%;top:46%;width:4px;height:4px;margin-right:6px;background:transparent;
-  box-shadow:-2px 6px 0 rgba(213,248,191,.55),-14px 12px 0 rgba(213,248,191,.38),-28px 7px 0 rgba(213,248,191,.24),-44px 13px 0 rgba(213,248,191,.14)}
+@media(max-width:720px){.sled{width:152px;--wave:9px;animation-duration:12s}}
+/* the reindeer legs are their own strip: first the still drawing, then 4 running steps */
+.sleigh{position:relative}
+.sleigh::before{content:"";position:absolute;inset:0;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABfAAAABMCAMAAAAV1GbsAAAAYFBMVEUAAACPXy7BikwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsL20xAAAAIHRSTlMA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVI56oAAAH1SURBVHhe7drRToRADAVQ4f8/2mAk4gq2HWZ1B855WWMnRm7KDUHf3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgEPM8z8uvun6ujr7PV1bbzOS1z37VyKtGXkUCq9vLTOEr/B7cjzXyKhJYncLPs1818qqRV5HA6hR+nv2qkVfN5fPqeYHRa4hoPoKeeW09/txpmqZlvn6OqmdeUSZX2K9FrweAKI9oPoKe+7XNPvv1cHoGFi1QNB9Bz7wU/s8/7v9G4dfyiu63aD6C3vfj+vMUfkK0QNF8BEfXcPbaPOHHFL7Cf9T7flT4n/9mmRGVXjQfwdE1nL02hR9T+Apf4Z8QlVQ031puxu0NuffuOXPmlUV5RPPodUWU34j+8olp9P3aOvsAkMkic+aVPeMB4CiT0bP6EBVUNFf431XyenSJhdqh8Nso/JjCL4oKKporfIUfUfhtFH5M4RdFhR7NFb7Cjyj8Ngo/pvALMq8QMmfuIpNF5szdXPqd6BPZpfNkuJEJI3PmLjJZZM7cjcJvY5fOk6HCb5ZZnsyZu1H4bezSeTJU+M0yy5M5czcKv41dOu8/MnwHqHQNgc6NSUMAAAAASUVORK5CYII=") 0 0/500% 100% no-repeat;animation:run .48s steps(4,jump-none) infinite}
+@keyframes run{from{background-position:25% 0}to{background-position:100% 0}}
+/* the sparkles behind the sleigh stream backwards: two sets take turns, so it never has a gap */
+.tilt::before,.tilt::after{content:"";position:absolute;right:100%;top:46%;width:4px;height:4px;margin-right:6px;background:transparent;
+  box-shadow:-2px 6px 0 rgba(213,248,191,.55),-14px 12px 0 rgba(213,248,191,.38),-28px 7px 0 rgba(213,248,191,.24),-44px 13px 0 rgba(213,248,191,.14);
+  animation:trail 1.4s linear infinite;will-change:transform,opacity}
+.tilt::after{margin-top:-3px;animation-delay:-.7s}
+@keyframes trail{0%{transform:translate3d(10px,0,0);opacity:0}35%{opacity:1}100%{transform:translate3d(-30px,2px,0);opacity:0}}
 @keyframes fly{from{transform:translate3d(-105%,0,0)}to{transform:translate3d(100vw,0,0)}}
-@keyframes bob{0%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  25%{transform:translate3d(0,-14px,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  50%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  75%{transform:translate3d(0,14px,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  100%{transform:translate3d(0,0,0)}}
-@keyframes bobm{0%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  25%{transform:translate3d(0,-8px,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  50%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  75%{transform:translate3d(0,8px,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
-  100%{transform:translate3d(0,0,0)}}
-@keyframes tilt{0%{transform:rotate(-6deg);animation-timing-function:cubic-bezier(.12,0,.39,0)}
-  25%{transform:rotate(0);animation-timing-function:cubic-bezier(.61,1,.88,1)}
-  50%{transform:rotate(6deg);animation-timing-function:cubic-bezier(.12,0,.39,0)}
-  75%{transform:rotate(0);animation-timing-function:cubic-bezier(.61,1,.88,1)}
-  100%{transform:rotate(-6deg)}}
-.hoff .sled,.hoff .bob,.hoff .tilt,.hoff .lt{animation-play-state:paused}
+/* One smooth wave: down to up and back, slowing only at the very top and bottom.
+   The tilt is the same wave a quarter earlier, so the nose points up while climbing and down while diving. */
+@keyframes bob{from{transform:translate3d(0,var(--wave),0)}to{transform:translate3d(0,calc(var(--wave)*-1),0)}}
+@keyframes tilt{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+.hoff .sled,.hoff .bob,.hoff .tilt,.hoff .tilt::before,.hoff .tilt::after,.hoff .sleigh::before,.hoff .lt{animation-play-state:paused}
 
 /* pixel christmas tree with twinkling lights */
 .xtree{position:absolute;right:clamp(14px,3vw,32px);bottom:26px;text-align:center;font:400 11px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
@@ -220,9 +225,63 @@ main{flex:1}
 @media(max-width:720px){.bub{font-size:11px;letter-spacing:.05em;padding:7px 8px}.sg{margin-right:10px}}
 @media(prefers-reduced-motion:reduce){.bub,.bub.on{transition:none}}
 @media(prefers-reduced-motion:reduce){
-  .sled,.bob,.tilt,.lt{animation:none}
+  .sled,.bob,.tilt,.lt,.sleigh::before,.tilt::before,.tilt::after{animation:none}
+  .tilt::after{display:none}
   .sled{left:50%;transform:translateX(-50%)}
 }
 
 /* christmas layer is only shown when html.xmas is set at the top of the page */
 html:not(.xmas) .sky,html:not(.xmas) .xtree,html:not(.xmas) .hat{display:none!important}
+
+/* ================= new year layer (seasonal, easy to remove) ================= */
+/* fireworks: a see-through canvas behind the text */
+.nywrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fw{display:block;width:100%;height:100%}
+html:not(.ny-go) .nywrap{display:none}
+
+/* the countdown and the greeting use a slot of the same height, so the name never moves */
+.nycount,.nyhappy{display:none;position:relative;z-index:2;height:70px;margin:0 0 18px}
+/* short screens: keep some room above the slot, the big timer grows into it */
+@media(max-height:700px){html.ny-wait .hero,html.ny-go .hero{padding-top:calc(var(--hh) + 64px)}}
+/* phone held sideways: a smaller name, so all of it fits on the first screen */
+@media(max-height:450px){html.ny-wait .hero,html.ny-go .hero{padding-top:calc(var(--hh) + 44px)}html.ny-wait .big,html.ny-go .big{font-size:calc(14vh*var(--k));margin:8px 0 10px}}
+@media(max-width:380px) and (max-height:600px){html.ny-wait .hero,html.ny-go .hero{padding:calc(var(--hh) + 40px) 22px 96px}}
+
+/* countdown: small by default. Big is only a scale() upwards, so nothing around it is pushed.
+   newyear.js works out --grow (how big it can get on this screen). */
+.nycount{flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 14px;border:0;background:none;color:inherit;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+html.ny-wait .nycount{display:flex}
+.nycount.grown{transform:scale(var(--grow,1.5))}
+.nycount:focus-visible{outline:1px solid var(--mint);outline-offset:3px}
+.nyck{font:500 clamp(.66rem,2vw,.8rem)/1 var(--mono);letter-spacing:.18em;margin-right:-.18em;text-transform:uppercase;color:var(--dim);transition:color .3s ease}
+.nyseg{display:flex;gap:clamp(8px,2.2vw,16px);justify-content:center}
+.unit{display:flex;flex-direction:column;align-items:center;min-width:1.9rem}
+.unit.off{display:none}
+.unit b{font:400 clamp(1.25rem,5vw,1.9rem)/1 var(--pix);color:var(--mint);letter-spacing:.02em;transition:color .3s ease,text-shadow .3s ease}
+.unit i{margin-top:5px;font:500 clamp(.56rem,1.5vw,.6rem)/1 var(--mono);letter-spacing:.16em;margin-right:-.16em;text-transform:uppercase;color:var(--dim);font-style:normal;transition:color .3s ease}
+.nycount.grown .nyck,.nycount.grown .unit i{color:var(--mint)}
+.nycount.grown .unit b{color:#fff;text-shadow:0 0 9px rgba(213,248,191,.35)}
+/* last ten seconds */
+.nycount.fin .nyck{color:#f7d154}
+.nycount.fin .unit b{color:var(--mint);text-shadow:0 0 10px rgba(213,248,191,.55)}
+
+/* when Santa's path crosses the timer he fades out behind it and comes back on the other side */
+html.ny-hole .sky{
+  --m:linear-gradient(90deg,#000 calc(50% - var(--hole) - 50px),transparent calc(50% - var(--hole)),transparent calc(50% + var(--hole)),#000 calc(50% + var(--hole) + 50px));
+  -webkit-mask-image:var(--m);mask-image:var(--m)}
+
+/* greeting (Jan 1) */
+html.ny-go .nyhappy{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;animation:nyin .9s var(--ease) both}
+@keyframes nyin{from{opacity:0;transform:translate3d(0,10px,0)}}
+.nyhrow{margin:0;font:400 clamp(1.15rem,5.2vw,2rem)/1.1 var(--pix);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.nyh{color:var(--mint);text-shadow:0 0 14px rgba(213,248,191,.45)}
+.nyy{font-weight:400;color:#f7d154;text-shadow:0 0 14px rgba(247,209,84,.5)}
+.nyword{margin:10px 0 0;min-height:1.35em;font:500 clamp(.74rem,2.5vw,1.05rem)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  color:var(--mint);opacity:0;transform:translate3d(0,6px,0);transition:opacity .5s ease,transform .5s var(--ease)}
+.nyword.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .nycount,.nyword,.nyck,.unit b,.unit i{transition:none}
+  .nyword{transform:none}
+  html.ny-go .nyhappy{animation:none}
+}

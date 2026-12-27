@@ -1,4 +1,5 @@
 (function(){
+  var _yr=document.getElementById("yr");if(_yr)_yr.textContent=new Date().getFullYear();
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $=function(id){return document.getElementById(id)};
 
@@ -66,6 +67,7 @@
   titles.forEach(function(h){
     h.addEventListener('click',function(){typeTitle(h)});
     h._full=h.querySelector('.ty').textContent;
+    h.setAttribute('aria-label',h._full);   /* screen readers get the whole title, not the half-typed one */
   });
 
   /* ---------- reveal on scroll (titles start typing as they appear) ---------- */
@@ -94,13 +96,26 @@
   btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!menu.classList.contains('open'))});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false)});
   document.addEventListener('click',function(e){if(!menu.contains(e.target))setOpen(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);btn.focus()}});
+  /* tabbing past the last link closes the menu */
+  menu.addEventListener('focusout',function(e){if(e.relatedTarget&&!menu.contains(e.relatedTarget)&&e.relatedTarget!==btn)setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setOpen(false);btn.focus()}});
 
   /* ---------- email picker ---------- */
-  var mail='sepehr.sheikhani2002@gmail.com',eb=$('emailBtn'),mp=$('mailPick'),mc=$('mailCopy'),mt=null;
+  /* the address is put together only when someone opens the email menu, so simple spam bots that only read the page do not find it */
+  var mail='',eb=$('emailBtn'),mp=$('mailPick'),mc=$('mailCopy'),mt=null;
+  function mailOn(){
+    if(mail||!mp||(window.wiped&&window.wiped()))return;
+    mail=['sepehr','sheikhani2002'].join('.')+String.fromCharCode(64)+['gmail','com'].join('.');
+    [].forEach.call(mp.querySelectorAll('a[data-to]'),function(a){a.href=a.getAttribute('data-to')+encodeURIComponent(mail)});
+  }
   function mcReset(){clearTimeout(mt);if(mc){mc.textContent='Copy address';mc.classList.remove('raw','on');mc.style.minWidth='';mc.style.minWidth=mc.offsetWidth+'px'}}
   function mcShow(txt,raw){mc.textContent=txt;mc.classList.toggle('raw',!!raw);mc.classList.add('on');clearTimeout(mt);mt=setTimeout(mcReset,2200)}
-  if(eb)eb.addEventListener('click',function(e){e.preventDefault();eb.classList.toggle('on',mp.classList.toggle('show'));mcReset();if(window.__m)window.__m()});
+  if(eb){
+    /* it opens a list, so it acts as a button: Enter and Space both work */
+    eb.setAttribute('role','button');eb.setAttribute('aria-controls','mailPick');eb.setAttribute('aria-expanded','false');
+    eb.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();if(!e.repeat)eb.click()}});
+  }
+  if(eb)eb.addEventListener('click',function(e){e.preventDefault();mailOn();var show=mp.classList.toggle('show');eb.classList.toggle('on',show);eb.setAttribute('aria-expanded',show?'true':'false');mcReset();if(window.__m)window.__m()});
   if(mc)mc.addEventListener('click',function(){
     var ok=function(){mcShow('Copied!')},no=function(){mcShow(mail,true)};
     try{
@@ -128,6 +143,8 @@
     if(!el)return;
     e.preventDefault();
     var my=++pend;locked=null;
+    /* saved before the page moves, so Back returns to where the visitor was */
+    if(location.hash!=='#'+id)try{history.pushState(null,'','#'+id)}catch(x){}
     var hh=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||60;
     var max=document.documentElement.scrollHeight-window.innerHeight;
     var to=id==='top'?0:Math.min(max,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-hh));
@@ -139,10 +156,17 @@
       var p=dur?Math.min(1,(now-t0)/dur):1,k=1-Math.pow(1-p,3);
       window.scrollTo(0,from+(to-from)*k);
       if(!fired&&p>=.45){fired=true;arrive(el)}
-      if(p<1)requestAnimationFrame(frame);else{locked=(id==='top')?null:id;onScroll()}
+      if(p<1)requestAnimationFrame(frame);else{
+        locked=(id==='top')?null:id;onScroll();
+        /* the Tab key goes on from the section, not from the menu */
+        el.tabIndex=-1;el.focus({preventScroll:true});
+        el.addEventListener('blur',function(){el.removeAttribute('tabindex')},{once:true});
+      }
     }
     requestAnimationFrame(frame);
   });
+
+  window.addEventListener('popstate',function(){pend++;locked=null});
 
   /* ---------- which top link is lit: section positions measured once, scrolling only reads a number ---------- */
   var spy=[].slice.call(document.querySelectorAll('.nav a,.menu a')),shown=null;
@@ -159,7 +183,7 @@
     if(locked)cur=locked;
     if(cur===shown)return;
     shown=cur;
-    spy.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+    spy.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   }
   var rz=0,tick=false;
   window.addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){measure();onScroll()})});
