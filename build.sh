@@ -13,7 +13,7 @@ rm -rf public
 mkdir public
 tar -xf "$pack" -C public || stop "$pack is broken." "Download it again and upload it again."
 files=$(find public -type f | wc -l | tr -d ' ')
-[ "$files" -eq 299 ] || stop "found $files files, expected 299." "Upload website.tgz and build.sh again, both from the same download."
+[ "$files" -eq 301 ] || stop "found $files files, expected 301." "Upload website.tgz and build.sh again, both from the same download."
 # Vercel uses the sepehr.tech address, Render its own
 if [ -n "$VERCEL" ]; then
   sed 's#https://sepehr-site.onrender.com/#https://sepehr.tech/#g' public/index.html > index.tmp
